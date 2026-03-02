@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Quantic School of Business and Technology: Private Investment Offering | Republic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/*─────────────────────────────────────────────
+  DESIGN SYSTEM
+─────────────────────────────────────────────*/
+:root{
+  --bg:#080a0c;
+  --s1:#0d1014;
+  --s2:#13181d;
+  --s3:#1a2028;
+  --b0:rgba(255,255,255,.04);
+  --b1:rgba(255,255,255,.07);
+  --b2:rgba(255,255,255,.11);
+  --mint:#00d68f;
+  --mint2:#00b87a;
+  --mint-dim:rgba(0,214,143,.08);
+  --mint-glow:rgba(0,214,143,.18);
+  --tx:#edf0f4;
+  --tx2:#8a94a0;
+  --tx3:#505963;
+  --red:#ff4555;
+  --amber:#f5a623;
+  --blue:#4a8fff;
+  --r:10px;
+  --r2:14px;
+  --r3:18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--tx);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  font-feature-settings:'cv11','ss01','ss03';
+}
+/* subtle grain overlay */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+img{display:block}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--s3);border-radius:4px}
+
+/*─────────────────────────────────────────────
+  TOPNAV
+─────────────────────────────────────────────*/
+.nav{
+  position:sticky;top:0;z-index:200;
+  height:62px;display:flex;align-items:center;
+  padding:0 32px;gap:0;
+  background:rgba(8,10,12,.9);
+  backdrop-filter:blur(24px) saturate(160%);
+  border-bottom:1px solid var(--b0);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:9px;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:16px;
+  letter-spacing:-.3px;color:var(--tx);
+  margin-right:32px;flex-shrink:0;
+}
+.logo-mark{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--mint);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.logo-mark svg{color:#000}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--tx2);
+  padding:6px 13px;border-radius:7px;
+  transition:all .18s cubic-bezier(.4,0,.2,1);
+  white-space:nowrap;letter-spacing:-.01em;
+}
+.nav-links a:hover{color:var(--tx);background:var(--s2)}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-ghost{
+  background:none;border:1px solid var(--b1);color:var(--tx2);
+  padding:7px 16px;border-radius:8px;font-size:13px;font-weight:500;
+  transition:all .18s;white-space:nowrap;
+}
+.btn-ghost:hover{border-color:var(--b2);color:var(--tx)}
+.btn-cta{
+  background:var(--mint);color:#000;font-weight:600;
+  padding:8px 18px;border:none;border-radius:8px;font-size:13px;
+  transition:all .18s;white-space:nowrap;letter-spacing:-.01em;
+}
+.btn-cta:hover{background:var(--mint2);transform:translateY(-1px);box-shadow:0 6px 20px var(--mint-glow)}
+.burger{
+  display:none;background:none;border:none;color:var(--tx2);padding:6px;
+}
+
+/*─────────────────────────────────────────────
+  MOBILE DRAWER
+─────────────────────────────────────────────*/
+.drawer{
+  display:none;position:fixed;inset:0;z-index:400;
+  background:var(--bg);flex-direction:column;padding:24px;gap:8px;
+}
+.drawer.open{display:flex}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.drawer-close{background:none;border:none;color:var(--tx2);font-size:22px}
+.drawer a{color:var(--tx);font-size:16px;padding:13px 0;border-bottom:1px solid var(--b0);font-weight:500;letter-spacing:-.01em}
+
+/*─────────────────────────────────────────────
+  PAGE SHELL
+─────────────────────────────────────────────*/
+.wrap{
+  max-width:1220px;margin:0 auto;
+  padding:0 28px;position:relative;z-index:1;
+}
+.breadcrumb{
+  display:flex;align-items:center;gap:8px;
+  padding:16px 0 4px;font-size:11.5px;font-weight:500;color:var(--tx3);letter-spacing:-.01em;
+}
+.breadcrumb a:hover{color:var(--tx2)}
+.breadcrumb span{font-size:10px}
+
+/*─────────────────────────────────────────────
+  MAIN LAYOUT
+─────────────────────────────────────────────*/
+.main{
+  display:grid;
+  grid-template-columns:1fr 356px;
+  gap:36px;
+  padding:20px 0 100px;
+  align-items:start;
+}
+
+/*─────────────────────────────────────────────
+  COMPANY IDENTITY
+─────────────────────────────────────────────*/
+.company-id{display:flex;align-items:flex-start;gap:18px;margin-bottom:32px}
+.company-icon{
+  width:68px;height:68px;border-radius:20px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(0,214,143,.14),rgba(0,214,143,.04));
+  border:1px solid rgba(0,214,143,.22);
+  display:flex;align-items:center;justify-content:center;
+}
+.company-icon svg{color:var(--mint)}
+.company-name{
+  font-family:'Instrument Serif',Georgia,serif;font-size:28px;font-weight:400;
+  line-height:1.2;letter-spacing:-.2px;
+}
+.company-tagline{color:var(--tx2);font-size:13.5px;font-weight:400;margin-top:6px;line-height:1.6;letter-spacing:-.01em}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.badge{
+  font-size:11px;font-weight:500;
+  padding:3px 10px;border-radius:20px;border:1px solid;
+  display:inline-flex;align-items:center;gap:4px;letter-spacing:.05px;
+}
+.bm{color:var(--mint);border-color:rgba(0,214,143,.25);background:rgba(0,214,143,.07)}
+.bb{color:var(--blue);border-color:rgba(74,143,255,.25);background:rgba(74,143,255,.07)}
+.ba{color:var(--amber);border-color:rgba(245,166,35,.25);background:rgba(245,166,35,.07)}
+
+/*─────────────────────────────────────────────
+  GLOBE HERO
+─────────────────────────────────────────────*/
+.globe-hero{
+  border-radius:22px;border:1px solid var(--b1);
+  background:var(--s1);overflow:hidden;
+  margin-bottom:26px;position:relative;
+}
+.globe-ambient{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.glow-a{
+  position:absolute;top:-80px;right:15%;
+  width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,143,255,.06) 0%,transparent 70%);
+}
+.glow-b{
+  position:absolute;bottom:-60px;left:10%;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,214,143,.06) 0%,transparent 70%);
+}
+.globe-inner{display:flex;min-height:320px}
+.globe-copy{
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:44px 40px;position:relative;z-index:2;
+}
+.globe-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:4px 12px;border-radius:20px;
+  border:1px solid var(--b1);background:var(--s2);
+  font-size:11px;font-weight:500;color:var(--tx2);margin-bottom:20px;width:fit-content;letter-spacing:.02em;
+}
+.pill-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--mint);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+.globe-title{
+  font-family:'Instrument Serif',Georgia,serif;font-size:32px;font-weight:400;
+  line-height:1.12;letter-spacing:-.2px;margin-bottom:14px;
+}
+.globe-title em{color:var(--mint);font-style:italic}
+.globe-desc{
+  font-size:13.5px;font-weight:400;color:var(--tx2);line-height:1.78;
+  max-width:320px;margin-bottom:28px;letter-spacing:-.01em;
+}
+.globe-kpis{display:flex;align-items:center;gap:22px}
+.kpi-val{font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;color:var(--tx);letter-spacing:-.03em}
+.kpi-label{font-size:10.5px;font-weight:500;color:var(--tx3);margin-top:3px;letter-spacing:.03em;text-transform:uppercase}
+.kpi-sep{width:1px;height:34px;background:var(--b1)}
+.globe-canvas-wrap{
+  width:320px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px 20px;
+}
+#globeCanvas{display:block}
+
+/*─────────────────────────────────────────────
+  STATS ROW
+─────────────────────────────────────────────*/
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin-bottom:28px;
+}
+.stat{
+  background:var(--s1);border:1px solid var(--b0);border-radius:var(--r2);
+  padding:18px 20px;
+  transition:border-color .2s;
+}
+.stat:hover{border-color:var(--b1)}
+.stat-label{
+  font-size:10px;text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--tx3);margin-bottom:9px;font-weight:600;
+}
+.stat-num{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:26px;font-weight:600;color:var(--tx);line-height:1;letter-spacing:-.04em;
+}
+.stat-sub{font-size:11px;font-weight:400;color:var(--tx3);margin-top:5px;letter-spacing:-.01em}
+
+/*─────────────────────────────────────────────
+  TABS
+─────────────────────────────────────────────*/
+.tabs{
+  display:flex;border-bottom:1px solid var(--b0);
+  margin-bottom:32px;overflow-x:auto;
+  scrollbar-width:none;gap:0;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  font-size:13px;font-weight:500;padding:11px 18px;
+  background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--tx2);white-space:nowrap;letter-spacing:-.01em;
+  transition:all .18s cubic-bezier(.4,0,.2,1);
+}
+.tab:hover:not(.on){color:var(--tx)}
+.tab.on{color:var(--tx);border-bottom-color:var(--mint)}
+
+/*─────────────────────────────────────────────
+  TAB PANELS
+─────────────────────────────────────────────*/
+.panel{display:none}
+.panel.on{display:block}
+
+.sec-title{
+  font-family:'Instrument Serif',Georgia,serif;font-size:21px;font-weight:400;
+  letter-spacing:-.1px;margin-bottom:16px;line-height:1.25;
+}
+
+/* Prose */
+.prose{font-size:13.5px;font-weight:400;color:var(--tx2);line-height:1.85;letter-spacing:-.01em}
+.prose p+p{margin-top:14px}
+
+/* Why cards */
+.why-grid{display:grid;gap:10px;margin-top:4px}
+.why{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:18px;background:var(--s1);border:1px solid var(--b0);border-radius:var(--r2);
+  transition:border-color .18s;
+}
+.why:hover{border-color:var(--b1)}
+.why-icon{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:var(--mint-dim);border:1px solid rgba(0,214,143,.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;
+}
+.why-title{font-size:13.5px;font-weight:600;margin-bottom:5px;letter-spacing:-.02em}
+.why-body{font-size:13px;font-weight:400;color:var(--tx2);line-height:1.72;letter-spacing:-.01em}
+
+/* Risk box */
+.risk{
+  background:rgba(255,69,85,.05);border:1px solid rgba(255,69,85,.15);
+  border-radius:var(--r2);padding:18px 20px;margin-top:28px;
+}
+.risk-head{
+  font-size:11.5px;font-weight:600;color:var(--red);
+  display:flex;align-items:center;gap:6px;margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase;
+}
+.risk p{font-size:12.5px;font-weight:400;color:var(--tx2);line-height:1.76;letter-spacing:-.01em}
+
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.tm{
+  padding:22px 18px;background:var(--s1);border:1px solid var(--b0);
+  border-radius:var(--r2);transition:all .2s;
+}
+.tm:hover{border-color:var(--b2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.tm-av{
+  width:50px;height:50px;border-radius:14px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;border:1px solid;letter-spacing:-.02em;
+}
+.av-g{background:rgba(0,214,143,.1);color:var(--mint);border-color:rgba(0,214,143,.22)}
+.av-b{background:rgba(74,143,255,.1);color:var(--blue);border-color:rgba(74,143,255,.22)}
+.av-p{background:rgba(167,139,250,.1);color:#a78bfa;border-color:rgba(167,139,250,.22)}
+.tm-name{font-weight:600;font-size:14px;margin-bottom:2px;letter-spacing:-.02em}
+.tm-role{font-size:11px;font-weight:500;color:var(--mint);margin-bottom:9px;letter-spacing:.03em;text-transform:uppercase}
+.tm-bio{font-size:12.5px;font-weight:400;color:var(--tx2);line-height:1.7;letter-spacing:-.01em}
+
+/* Perks */
+.perks{display:flex;flex-direction:column;gap:10px}
+.perk{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:16px 18px;background:var(--s1);border:1px solid var(--b0);
+  border-radius:var(--r2);transition:border-color .18s;
+}
+.perk:hover{border-color:var(--b1)}
+.perk-tier{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+  color:var(--mint);background:var(--mint-dim);border:1px solid rgba(0,214,143,.2);
+  border-radius:7px;padding:5px 11px;white-space:nowrap;flex-shrink:0;min-width:76px;text-align:center;letter-spacing:-.02em;
+}
+.perk-name{font-size:13.5px;font-weight:600;margin-bottom:4px;letter-spacing:-.02em}
+.perk-desc{font-size:12.5px;font-weight:400;color:var(--tx2);line-height:1.65;letter-spacing:-.01em}
+
+/* Updates */
+.update{padding:22px 0;border-bottom:1px solid var(--b0)}
+.update:last-child{border-bottom:none}
+.update-date{font-size:11px;font-weight:600;color:var(--tx3);margin-bottom:7px;letter-spacing:.08em;text-transform:uppercase}
+.update-title{font-size:14.5px;font-weight:600;margin-bottom:8px;letter-spacing:-.02em}
+.update-body{font-size:13px;font-weight:400;color:var(--tx2);line-height:1.78;letter-spacing:-.01em}
+
+/* Docs */
+.docs{display:flex;flex-direction:column;gap:8px}
+.doc{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;background:var(--s1);border:1px solid var(--b0);
+  border-radius:var(--r);text-decoration:none;color:var(--tx);
+  transition:border-color .18s;
+}
+.doc:hover{border-color:rgba(0,214,143,.35)}
+.doc:hover .doc-ext{color:var(--mint)}
+.doc-icon{
+  width:34px;height:34px;border-radius:8px;
+  background:var(--s2);border:1px solid var(--b1);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.doc:hover .doc-icon svg{color:var(--mint) !important;transition:color .18s}
+.doc-name{flex:1;font-size:13px;font-weight:500;letter-spacing:-.01em}
+.doc-ext{color:var(--tx3);font-size:13px;transition:color .18s}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:6px}
+.faq{border-radius:var(--r);overflow:hidden}
+.faq-q{
+  width:100%;background:var(--s1);border:1px solid var(--b0);
+  color:var(--tx);font-size:13.5px;font-weight:500;
+  padding:16px 18px;text-align:left;display:flex;
+  align-items:center;justify-content:space-between;gap:12px;
+  transition:background .18s;letter-spacing:-.015em;
+}
+.faq-q:hover{background:var(--s2)}
+.faq-chev{color:var(--tx3);font-size:16px;flex-shrink:0;transition:transform .25s cubic-bezier(.4,0,.2,1)}
+.faq.open .faq-chev{transform:rotate(180deg)}
+.faq-a{
+  background:var(--s1);border:1px solid var(--b0);border-top:none;
+  font-size:13px;font-weight:400;color:var(--tx2);line-height:1.78;letter-spacing:-.01em;
+  max-height:0;overflow:hidden;padding:0 18px;
+  transition:max-height .32s cubic-bezier(.4,0,.2,1),padding .3s;
+}
+.faq.open .faq-a{max-height:300px;padding:16px 18px 20px}
+
+/*─────────────────────────────────────────────
+  SIDEBAR
+─────────────────────────────────────────────*/
+.sidebar{position:sticky;top:80px;display:flex;flex-direction:column;gap:14px}
+
+.invest-card{
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:20px;padding:26px;
+  box-shadow:0 1px 3px rgba(0,0,0,.4);
+}
+
+.deadline{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 13px;border-radius:9px;
+  background:rgba(245,166,35,.07);border:1px solid rgba(245,166,35,.2);
+  font-size:11.5px;font-weight:500;color:rgba(255,225,140,.85);
+  margin-bottom:22px;letter-spacing:-.01em;
+}
+.deadline svg{color:var(--amber);flex-shrink:0}
+
+.raised-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.raised-num{
+  font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;
+  color:var(--mint);letter-spacing:-.05em;
+}
+.raised-of{font-size:11.5px;font-weight:400;color:var(--tx2);letter-spacing:-.01em}
+
+.pbar-wrap{height:4px;background:var(--s3);border-radius:5px;overflow:hidden;margin-bottom:22px}
+.pbar{
+  height:100%;width:0%;border-radius:5px;
+  background:linear-gradient(90deg,var(--mint),var(--mint2));
+  transition:width 1.5s cubic-bezier(.4,0,.2,1);
+}
+
+.smeta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.smeta-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:600;color:var(--tx3);margin-bottom:4px}
+.smeta-val{font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;letter-spacing:-.03em}
+
+.invest-btn{
+  width:100%;background:var(--mint);color:#000;font-weight:600;
+  padding:15px;border:none;border-radius:12px;font-size:15px;
+  font-family:'Inter',sans-serif;letter-spacing:-.02em;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .2s cubic-bezier(.4,0,.2,1);
+}
+.invest-btn:hover{
+  background:var(--mint2);transform:translateY(-1px);
+  box-shadow:0 0 32px var(--mint-glow);
+}
+.invest-btn:active{transform:translateY(0)}
+
+.invest-note{
+  font-size:11px;font-weight:500;color:var(--tx3);text-align:center;
+  margin-top:11px;display:flex;align-items:center;justify-content:center;gap:5px;letter-spacing:.01em;
+}
+.note-check{color:var(--mint)}
+.reg-strip{
+  display:flex;align-items:flex-start;gap:7px;
+  padding:10px 13px;border-radius:9px;
+  background:var(--mint-dim);border:1px solid rgba(0,214,143,.12);
+  font-size:10.5px;font-weight:500;color:var(--tx2);margin-top:14px;line-height:1.55;letter-spacing:.01em;
+}
+
+.terms-card{
+  background:var(--s1);border:1px solid var(--b0);
+  border-radius:var(--r2);padding:20px 22px;
+}
+.terms-head{
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--tx2);margin-bottom:14px;
+}
+.trow{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;border-bottom:1px solid var(--b0);font-size:12px;
+}
+.trow:last-child{border:none}
+.trow-k{color:var(--tx2);font-weight:400;letter-spacing:-.01em}
+.trow-v{font-family:'IBM Plex Mono',monospace;font-weight:600;text-align:right;letter-spacing:-.03em;font-size:12px}
+.sec-link{
+  display:flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:500;color:var(--mint);margin-top:12px;letter-spacing:-.01em;
+}
+.sec-link:hover{text-decoration:underline}
+
+/*─────────────────────────────────────────────
+  INVESTOR AVATARS (social proof strip)
+─────────────────────────────────────────────*/
+.investors-strip{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;background:var(--s2);border-radius:9px;
+  border:1px solid var(--b0);margin-bottom:14px;
+}
+.avatars{display:flex}
+.avatar{
+  width:26px;height:26px;border-radius:50%;border:2px solid var(--s1);
+  background:var(--s3);display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;margin-left:-8px;color:var(--tx2);font-family:'IBM Plex Mono',monospace;
+}
+.avatar:first-child{margin-left:0}
+.inv-label{font-size:11.5px;font-weight:400;color:var(--tx2);letter-spacing:-.01em}
+.inv-count{font-weight:600;color:var(--tx)}
+
+/*─────────────────────────────────────────────
+  MODAL
+─────────────────────────────────────────────*/
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--s1);border:1px solid var(--b2);
+  border-radius:22px;padding:38px;max-width:432px;width:100%;
+  position:relative;
+  box-shadow:0 32px 80px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.03);
+  animation:modal-in .22s cubic-bezier(.4,0,.2,1);
+}
+@keyframes modal-in{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.modal-close{
+  position:absolute;top:18px;right:20px;background:none;border:none;
+  color:var(--tx2);font-size:18px;transition:color .18s;line-height:1;
+}
+.modal-close:hover{color:var(--tx)}
+.modal-icon{
+  width:46px;height:46px;border-radius:14px;
+  background:var(--mint-dim);border:1px solid rgba(0,214,143,.22);
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+}
+.modal h3{font-family:'Instrument Serif',Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px;letter-spacing:-.1px}
+.modal-sub{font-size:13px;font-weight:400;color:var(--tx2);margin-bottom:26px;line-height:1.7;letter-spacing:-.01em}
+.inp-label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:600;color:var(--tx3);display:block;margin-bottom:8px}
+.inp-wrap{position:relative;margin-bottom:12px}
+.inp-pre{
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  color:var(--tx2);font-size:18px;font-family:'IBM Plex Mono',monospace;pointer-events:none;
+}
+.inp{
+  width:100%;background:var(--s2);border:1px solid var(--b1);
+  border-radius:12px;padding:13px 15px 13px 33px;
+  font-size:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--tx);
+  outline:none;transition:border-color .18s;letter-spacing:-.03em;
+}
+.inp:focus{border-color:var(--mint)}
+.perk-live{
+  padding:12px 14px;border-radius:10px;
+  font-size:12.5px;font-weight:500;margin-bottom:18px;
+  transition:all .2s cubic-bezier(.4,0,.2,1);
+  border:1px solid;letter-spacing:-.01em;
+}
+.perk-ok{background:var(--mint-dim);border-color:rgba(0,214,143,.22);color:var(--mint)}
+.perk-no{background:rgba(255,69,85,.06);border-color:rgba(255,69,85,.2);color:var(--red)}
+.presets{display:flex;gap:8px;margin-bottom:20px}
+.preset{
+  flex:1;padding:9px 6px;border-radius:8px;
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;
+  border:1px solid var(--b1);background:var(--s2);color:var(--tx2);
+  transition:all .18s;letter-spacing:-.02em;
+}
+.preset:hover,.preset.sel{background:var(--mint);border-color:var(--mint);color:#000}
+.modal-go{
+  width:100%;background:var(--mint);color:#000;font-weight:600;
+  padding:14px;border:none;border-radius:12px;font-size:15px;
+  font-family:'Inter',sans-serif;letter-spacing:-.02em;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .2s;
+}
+.modal-go:hover{background:var(--mint2);box-shadow:0 0 28px var(--mint-glow)}
+.modal-foot{font-size:11px;font-weight:400;color:var(--tx3);text-align:center;margin-top:12px;line-height:1.65;letter-spacing:-.01em}
+
+/*─────────────────────────────────────────────
+  MOBILE STICKY INVEST BAR
+─────────────────────────────────────────────*/
+.mobile-bar{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:150;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(8,10,12,.95);backdrop-filter:blur(16px);
+  border-top:1px solid var(--b1);
+}
+.mobile-bar-inner{display:flex;align-items:center;gap:12px}
+.mbar-info{flex:1;min-width:0}
+.mbar-raised{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:var(--mint);letter-spacing:-.04em}
+.mbar-sub{font-size:10.5px;font-weight:500;color:var(--tx2);margin-top:1px;letter-spacing:-.01em}
+.mbar-btn{
+  background:var(--mint);color:#000;font-weight:600;
+  padding:11px 20px;border:none;border-radius:10px;font-size:13.5px;
+  font-family:'Inter',sans-serif;white-space:nowrap;flex-shrink:0;
+  letter-spacing:-.02em;transition:all .18s;
+}
+.mbar-btn:hover{background:var(--mint2)}
+
+/*─────────────────────────────────────────────
+  FOOTER
+─────────────────────────────────────────────*/
+footer{
+  border-top:1px solid var(--b0);
+  padding:40px 0 32px;position:relative;z-index:1;
+}
+.footer-links{
+  display:flex;flex-wrap:wrap;gap:4px 20px;
+  margin-bottom:16px;
+}
+.footer-links a{color:var(--tx2);font-size:12px;font-weight:500;transition:color .18s;letter-spacing:-.01em}
+.footer-links a:hover{color:var(--tx)}
+.footer-legal{font-size:11.5px;font-weight:400;color:var(--tx3);line-height:1.82;max-width:720px;letter-spacing:-.01em}
+
+/*─────────────────────────────────────────────
+  SCROLL ANIMATIONS
+─────────────────────────────────────────────*/
+.fade{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.fade.in{opacity:1;transform:none}
+.fade-d1{transition-delay:.06s}
+.fade-d2{transition-delay:.12s}
+.fade-d3{transition-delay:.18s}
+
+/*─────────────────────────────────────────────
+  BUDGET CARD (analytics-bento component)
+─────────────────────────────────────────────*/
+.budget-card-outer{
+  position:relative;
+  width:100%;max-width:420px;
+  border-radius:40px;
+  background:linear-gradient(to bottom,rgba(26,32,40,.7),rgba(26,32,40,.8));
+  padding:14px;
+  box-shadow:0 25px 50px -12px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.budget-card-highlight{
+  position:absolute;top:1px;left:1px;right:1px;
+  height:50%;border-radius:39px;
+  background:linear-gradient(to bottom,rgba(255,255,255,.04),transparent);
+  pointer-events:none;
+}
+.budget-card-inner{
+  position:relative;overflow:hidden;
+  border-radius:28px;
+  background:var(--s2);
+  padding:28px 28px 20px;
+  box-shadow:0 2px 8px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.bc-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px}
+.bc-left{flex:1}
+.bc-label{font-size:13px;font-weight:500;color:var(--tx2);letter-spacing:.01em;text-transform:uppercase}
+.bc-amount{
+  font-family:'IBM Plex Mono',monospace;font-size:40px;font-weight:600;line-height:1;
+  letter-spacing:-.04em;color:var(--tx);margin-top:8px;
+}
+.bc-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:16px;border-radius:20px;
+  border:1px solid var(--b1);background:rgba(255,255,255,.04);
+  padding:7px 14px;
+  box-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+.bc-badge-val{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--tx);letter-spacing:-.03em}
+.bc-illustration{width:130px;height:110px;flex-shrink:0;margin:-4px -4px 0 0}
+.bc-chart-wrap{position:relative;margin-top:8px}
+.bc-tooltip{
+  position:absolute;pointer-events:none;
+  transform:translate(-50%,-140%);
+  display:none;
+}
+.bc-tooltip.show{display:block}
+.bc-tooltip-inner{
+  position:relative;border-radius:10px;
+  background:rgba(237,240,244,.92);
+  padding:7px 14px;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+  backdrop-filter:blur(8px);
+}
+.bc-tooltip span{font-size:14px;font-weight:700;color:#080a0c}
+.bc-tooltip-arrow{
+  position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:8px solid transparent;
+  border-right:8px solid transparent;
+  border-top:8px solid rgba(237,240,244,.92);
+}
+
+@media(max-width:1040px){
+  .main{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .mobile-bar{display:block}
+  body{padding-bottom:80px}
+}
+@media(max-width:768px){
+  .globe-inner{flex-direction:column}
+  .globe-canvas-wrap{width:100%;min-height:260px}
+  .stats{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .company-name{font-size:20px}
+  .globe-title{font-size:22px}
+  .globe-copy{padding:28px 24px}
+}
+@media(max-width:620px){
+  .nav-links,.btn-ghost{display:none}
+  .burger{display:flex}
+  .stats{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  .nav{padding:0 16px}
+  .globe-copy{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!--─── MOBILE DRAWER ───-->
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <span style="font-family:'Inter',sans-serif;font-weight:700;font-size:15px">Republic</span>
+    <button class="drawer-close" onclick="$('drawer').classList.remove('open')">✕</button>
+  </div>
+  <a href="#">Invest</a>
+  <a href="#">Raise</a>
+  <a href="#">Republic Note</a>
+  <a href="#">Learn</a>
+  <a href="#">Log in</a>
+  <a href="#" style="color:var(--mint)">Sign up</a>
+</div>
+
+<!--─── NAV ───-->
+<nav class="nav">
+  <a class="nav-logo" href="#">
+    <div class="logo-mark">
+      <svg width="18" height="18" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="7" fill="#000"/>
+        <path d="M8 7h7a4.5 4.5 0 0 1 0 9h-3.5l4.5 5H13l-4-5H10v5H8V7zm2 2v5h5a2.5 2.5 0 1 0 0-5h-5z" fill="#00d68f"/>
+      </svg>
+    </div>
+    Republic
+  </a>
+  <div class="nav-links">
+    <a href="#">Invest</a>
+    <a href="#">Raise</a>
+    <a href="#">Republic Note</a>
+    <a href="#">Learn</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-ghost">Log in</button>
+    <button class="btn-cta" onclick="openModal()">Sign up</button>
+    <button class="burger" onclick="$('drawer').classList.add('open')" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!--─── MAIN ───-->
+<div class="wrap">
+  <div class="breadcrumb">
+    <a href="#">Home</a>
+    <span>›</span>
+    <a href="#">Education</a>
+    <span>›</span>
+    <span style="color:var(--tx2)">Quantic</span>
+  </div>
+
+  <div class="main">
+
+    <!--────────── LEFT COLUMN ──────────-->
+    <div>
+
+      <!-- Company Identity -->
+      <div class="company-id fade">
+        <div class="company-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="rgba(0,214,143,0.07)" stroke="rgba(0,214,143,0.15)" stroke-width="1"/>
+            <!-- Q: outer ring -->
+            <circle cx="20" cy="19" r="8.5" stroke="#00d68f" stroke-width="2"/>
+            <!-- Q: tail stroke -->
+            <line x1="24.5" y1="24.5" x2="29" y2="30" stroke="#00d68f" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="company-name">Quantic School of Business &amp; Technology</h1>
+          <p class="company-tagline">The accredited graduate institution reshaping how exceptional professionals advance their careers</p>
+          <div class="badges">
+            <span class="badge bm">Graduate Education</span>
+            <span class="badge bb">AI-Native Curriculum</span>
+            <span class="badge ba">DEAC Accredited · U.S. Dept. of Education</span>
+            <span class="badge bm">18,000+ Alumni · 150 Countries</span>
+            <span class="badge bb">$22M Revenue · Profitable</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Globe Hero -->
+      <div class="globe-hero fade fade-d1">
+        <div class="globe-ambient"><div class="glow-a"></div><div class="glow-b"></div></div>
+        <div class="globe-inner">
+          <div class="globe-copy">
+            <div class="globe-pill">
+              <span class="pill-dot"></span>
+              Active alumni leadership in 150+ countries
+            </div>
+            <h2 class="globe-title">The Network<br><em>You Invest In</em></h2>
+            <p class="globe-desc">Quantic alumni hold senior positions at Google, McKinsey, Goldman Sachs, and 500+ leading organisations worldwide. Every investment strengthens this network and your access to it.</p>
+            <div class="globe-kpis">
+              <div><div class="kpi-val">150+</div><div class="kpi-label">Countries Represented</div></div>
+              <div class="kpi-sep"></div>
+              <div><div class="kpi-val">18,000+</div><div class="kpi-label">Working Professionals</div></div>
+              <div class="kpi-sep"></div>
+              <div><div class="kpi-val">95%</div><div class="kpi-label">Career Advancement</div></div>
+            </div>
+          </div>
+          <div class="globe-canvas-wrap">
+            <canvas id="globeCanvas" style="cursor:grab"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat fade fade-d1">
+          <div class="stat-label">Valuation Cap</div>
+          <div class="stat-num">$53.68M</div>
+          <div class="stat-sub">Post-money SAFE · Reg CF</div>
+        </div>
+        <div class="stat fade fade-d2">
+          <div class="stat-label">Cumulative Revenue</div>
+          <div class="stat-num">$22M</div>
+          <div class="stat-sub">Verified · FY2024 audited</div>
+        </div>
+        <div class="stat fade fade-d3">
+          <div class="stat-label">Learning Efficiency</div>
+          <div class="stat-num">5×</div>
+          <div class="stat-sub">Faster than top-10 MBA programmes</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist">
+        <button class="tab on" onclick="tab(this,'overview')">Overview</button>
+        <button class="tab" onclick="tab(this,'team')">Team</button>
+        <button class="tab" onclick="tab(this,'perks')">Perks</button>
+        <button class="tab" onclick="tab(this,'updates')">Updates</button>
+        <button class="tab" onclick="tab(this,'documents')">Documents</button>
+        <button class="tab" onclick="tab(this,'faq')">FAQ</button>
+      </div>
+
+      <!--── OVERVIEW ──-->
+      <div id="p-overview" class="panel on">
+        <div class="fade" style="margin-bottom:32px">
+          <h3 class="sec-title">The Investment Thesis</h3>
+          <div class="prose">
+            <p>Higher education is a $2 trillion global market undergoing structural transformation. Quantic has spent a decade building the only fully accredited, mobile-first graduate institution with independently verified outcomes data confirming its model works at scale. Where legacy universities compete on prestige and proximity, Quantic competes on results: measurably faster learning, verifiable career outcomes, and a cost structure that makes world-class graduate education accessible to professionals on every continent.</p>
+            <p>Founded by the executive team that scaled Rosetta Stone from $10M to $236M in annual revenue and executed a successful NYSE IPO, Quantic has methodically validated its approach at the graduate level before addressing the vastly larger undergraduate market. With five accredited degree programmes, $22M in cumulative revenue, and 18,000 alumni in senior roles at the world's most demanding organisations, the foundation is established. This offering funds Quantic's expansion into the undergraduate market.</p>
+            <p>Quantic spent its first decade proving the model with the most demanding possible cohort: working professionals seeking accredited graduate credentials at the most competitive institutions. That validation is complete. Undergraduate expansion, the significantly larger addressable market, is the next operational phase.</p>
+          </div>
+        </div>
+
+        <div class="fade" style="margin-bottom:32px">
+          <h3 class="sec-title">Structural Advantages</h3>
+          <div class="why-grid">
+            <div class="why">
+              <div class="why-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mint)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div>
+                <div class="why-title">Verified 5× Learning Efficiency</div>
+                <div class="why-body">Independent assessments confirm Quantic students master equivalent curriculum five times faster than peers in top-10 MBA programmes. This is a documented, reproducible outcome of proprietary instructional design.</div>
+              </div>
+            </div>
+            <div class="why">
+              <div class="why-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mint)"><rect x="2" y="12" width="4" height="9" rx="1"/><rect x="9" y="7" width="4" height="14" rx="1"/><rect x="16" y="3" width="4" height="18" rx="1"/></svg>
+              </div>
+              <div>
+                <div class="why-title">Measurable Career ROI</div>
+                <div class="why-body">95% of graduates report significant career advancement within 12 months. The average Quantic alumnus earns a promotion within six months of completing their degree, with verified salary increases that substantially exceed the cost of tuition.</div>
+              </div>
+            </div>
+            <div class="why">
+              <div class="why-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mint)"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" fill="none"/></svg>
+              </div>
+              <div>
+                <div class="why-title">Elite, Selective Alumni Network</div>
+                <div class="why-body">Admission selectivity exceeds that of many top-20 MBA programmes. Quantic alumni hold Director, VP, and C-suite positions at Google, Goldman Sachs, McKinsey, and over 500 leading organisations, creating compounding professional value for every new cohort.</div>
+              </div>
+            </div>
+            <div class="why">
+              <div class="why-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mint)"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/></svg>
+              </div>
+              <div>
+                <div class="why-title">Proprietary AI Learning Infrastructure</div>
+                <div class="why-body">A decade of learning data from 18,000+ credentialled professionals powers an adaptive curriculum engine that cannot be replicated overnight. As the platform scales, the intelligence compounds, creating a structural advantage that is not readily available to competitors regardless of capital.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── BUDGET ANALYTICS BENTO ── -->
+        <div class="fade" style="margin-bottom:32px">
+          <h3 class="sec-title">Revenue Performance</h3>
+          <div class="prose" style="margin-bottom:24px">
+            <p>Quantic has generated $22M in verified cumulative revenue, driven by consistent enrolment growth across five accredited degree programmes. The chart reflects a representative week of platform activity: verified, recurring tuition revenue from enrolled students, not projected figures.</p>
+          </div>
+          <!-- BudgetCard Component -->
+          <div style="display:flex;justify-content:center;width:100%">
+            <div class="budget-card-outer">
+              <div class="budget-card-highlight"></div>
+              <div class="budget-card-inner">
+                <!-- Header -->
+                <div class="bc-header">
+                  <div class="bc-left">
+                    <p class="bc-label">Weekly Revenue</p>
+                    <h2 class="bc-amount">$30,739</h2>
+                    <div class="bc-badge">
+                      <span class="bc-badge-val">+$317 week-on-week</span>
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M2 11L6 7L9 10L14 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 4H14V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="bc-illustration">
+                    <svg viewBox="0 0 130 110" style="width:100%;height:100%;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.3))">
+                      <defs>
+                        <linearGradient id="bcBill1" x1="0" y1="0" x2="0.3" y2="1">
+                          <stop offset="0%" stop-color="#1a2028"/>
+                          <stop offset="40%" stop-color="#151c23" stop-opacity="0.8"/>
+                          <stop offset="100%" stop-color="#111720" stop-opacity="0.6"/>
+                        </linearGradient>
+                        <linearGradient id="bcBill2" x1="0" y1="0" x2="0.2" y2="1">
+                          <stop offset="0%" stop-color="#1e2530"/>
+                          <stop offset="50%" stop-color="#1a2028" stop-opacity="0.95"/>
+                          <stop offset="100%" stop-color="#141b22" stop-opacity="0.7"/>
+                        </linearGradient>
+                        <linearGradient id="bcBill3" x1="0" y1="0" x2="0.1" y2="1">
+                          <stop offset="0%" stop-color="#222a36"/>
+                          <stop offset="100%" stop-color="#1a2028" stop-opacity="0.85"/>
+                        </linearGradient>
+                        <linearGradient id="bcHole" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="rgba(0,214,143,0.25)"/>
+                          <stop offset="100%" stop-color="rgba(0,214,143,0.1)"/>
+                        </linearGradient>
+                        <filter id="bcShadow1"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.25"/></filter>
+                        <filter id="bcShadow2"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.3"/></filter>
+                        <filter id="bcShadow3"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.2"/></filter>
+                      </defs>
+                      <g transform="translate(8, 12) rotate(-20, 40, 25)" filter="url(#bcShadow1)">
+                        <rect x="0" y="0" width="80" height="48" rx="6" fill="url(#bcBill1)" stroke="rgba(0,214,143,0.1)" stroke-width="0.5"/>
+                        <circle cx="62" cy="14" r="7" fill="url(#bcHole)"/>
+                        <circle cx="62" cy="34" r="5" fill="url(#bcHole)"/>
+                        <line x1="10" y1="20" x2="45" y2="20" stroke="rgba(0,214,143,0.15)" stroke-width="1"/>
+                        <line x1="10" y1="28" x2="38" y2="28" stroke="rgba(0,214,143,0.1)" stroke-width="1"/>
+                      </g>
+                      <g transform="translate(22, 28) rotate(-10, 40, 25)" filter="url(#bcShadow2)">
+                        <rect x="0" y="0" width="80" height="48" rx="6" fill="url(#bcBill2)" stroke="rgba(0,214,143,0.12)" stroke-width="0.5"/>
+                        <circle cx="62" cy="14" r="7" fill="url(#bcHole)"/>
+                        <circle cx="62" cy="34" r="5" fill="url(#bcHole)"/>
+                        <line x1="10" y1="20" x2="45" y2="20" stroke="rgba(0,214,143,0.18)" stroke-width="1"/>
+                        <line x1="10" y1="28" x2="38" y2="28" stroke="rgba(0,214,143,0.12)" stroke-width="1"/>
+                      </g>
+                      <g transform="translate(38, 44) rotate(-2, 40, 25)" filter="url(#bcShadow3)">
+                        <rect x="0" y="0" width="80" height="48" rx="6" fill="url(#bcBill3)" stroke="rgba(0,214,143,0.15)" stroke-width="0.5"/>
+                        <circle cx="62" cy="14" r="7" fill="url(#bcHole)"/>
+                        <circle cx="62" cy="34" r="5" fill="url(#bcHole)"/>
+                        <line x1="10" y1="20" x2="45" y2="20" stroke="rgba(0,214,143,0.22)" stroke-width="1"/>
+                        <line x1="10" y1="28" x2="38" y2="28" stroke="rgba(0,214,143,0.15)" stroke-width="1"/>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+                <!-- Chart -->
+                <div class="bc-chart-wrap">
+                  <svg id="bcChart" viewBox="0 0 360 160" style="width:100%" onmousemove="bcHover(event,this)" onmouseleave="bcLeave()">
+                    <defs>
+                      <linearGradient id="bcArea" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#5B52E5" stop-opacity="0.35"/>
+                        <stop offset="50%" stop-color="#5B52E5" stop-opacity="0.12"/>
+                        <stop offset="100%" stop-color="#5B52E5" stop-opacity="0.02"/>
+                      </linearGradient>
+                      <filter id="bcDotGlow" x="-100%" y="-100%" width="300%" height="300%">
+                        <feGaussianBlur stdDeviation="2" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                      </filter>
+                    </defs>
+                    <line x1="10"   y1="40" x2="10"   y2="125" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5"/>
+                    <line x1="68.3" y1="40" x2="68.3" y2="125" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5"/>
+                    <line x1="126.7" y1="40" x2="126.7" y2="125" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5"/>
+                    <line x1="185"  y1="40" x2="185"  y2="125" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5"/>
+                    <line x1="243.3" y1="40" x2="243.3" y2="125" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5"/>
+                    <line x1="301.7" y1="40" x2="301.7" y2="125" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5"/>
+                    <line x1="350"  y1="40" x2="350"  y2="125" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="3 5"/>
+                    <path id="bcAreaPath" fill="url(#bcArea)"/>
+                    <path id="bcLinePath" fill="none" stroke="#5B52E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g id="bcDotGroup">
+                      <circle id="bcDotOuter" r="12" fill="#13181d" opacity="0.5"/>
+                      <circle id="bcDotInner" r="8" fill="#13181d" stroke="#5B52E5" stroke-width="3" filter="url(#bcDotGlow)"/>
+                    </g>
+                    <text x="10"    y="152" text-anchor="middle" font-size="12" font-family="Inter,system-ui,sans-serif" fill="rgba(138,148,160,0.9)">Sun</text>
+                    <text x="68.3"  y="152" text-anchor="middle" font-size="12" font-family="Inter,system-ui,sans-serif" fill="rgba(138,148,160,0.9)">Mon</text>
+                    <text x="126.7" y="152" text-anchor="middle" font-size="12" font-family="Inter,system-ui,sans-serif" fill="rgba(138,148,160,0.9)">Tue</text>
+                    <text x="185"   y="152" text-anchor="middle" font-size="12" font-family="Inter,system-ui,sans-serif" fill="rgba(138,148,160,0.9)">Wed</text>
+                    <text x="243.3" y="152" text-anchor="middle" font-size="12" font-family="Inter,system-ui,sans-serif" fill="rgba(138,148,160,0.9)">Thu</text>
+                    <text x="301.7" y="152" text-anchor="middle" font-size="12" font-family="Inter,system-ui,sans-serif" fill="rgba(138,148,160,0.9)">Fri</text>
+                    <text x="350"   y="152" text-anchor="middle" font-size="12" font-family="Inter,system-ui,sans-serif" fill="rgba(138,148,160,0.9)">Sat</text>
+                  </svg>
+                  <div id="bcTooltip" class="bc-tooltip" style="position:absolute;pointer-events:none;transform:translate(-50%,-140%)">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade" style="margin-bottom:32px">
+          <h3 class="sec-title">Deployment of Capital</h3>
+          <div class="prose">
+            <p>Proceeds from this Regulation CF offering will be applied to legal and regulatory costs associated with the undergraduate programme launch, AI curriculum development, and general operating capital. This Regulation CF raise is a calculated, strategic instrument; it is not a primary funding vehicle. The company carries existing institutional backing. This offering creates a direct line between investors and the platform they use.</p>
+          </div>
+        </div>
+
+        <div class="risk fade">
+          <div class="risk-head">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Material Risk Disclosure
+          </div>
+          <p>Investing in early-stage private companies carries substantial risk, including the complete loss of principal. Securities issued under Regulation CF are illiquid instruments. Investors should not expect to sell or transfer their position for a minimum of 12 months, and potentially longer. No guarantee of return exists. This is not financial or investment advice. Past performance of the founding team or comparable companies does not predict future results. All offering documents should be reviewed in full prior to committing capital.</p>
+        </div>
+      </div>
+
+      <!--── TEAM ──-->
+      <div id="p-team" class="panel">
+        <h3 class="sec-title fade">Founding Team</h3>
+        <div class="team-grid">
+          <div class="tm fade">
+            <div class="tm-av av-g">TA</div>
+            <div class="tm-name">Tom Adams</div>
+            <div class="tm-role">Chief Executive Officer · Co-Founder</div>
+            <div class="tm-bio">Served as CEO of Rosetta Stone, scaling annual revenue from $10M to $236M over eight years and executing a successful NYSE IPO. Named Ernst &amp; Young Entrepreneur of the Year. Holds an MBA from INSEAD. </div>
+          </div>
+          <div class="tm fade fade-d1">
+            <div class="tm-av av-b">AH</div>
+            <div class="tm-name">Alexie Harper</div>
+            <div class="tm-role">Chief Technology Officer · Co-Founder</div>
+            <div class="tm-bio">Former Head of R&amp;D at Rosetta Stone, responsible for the adaptive learning engine that underpinned the company's growth to hundreds of millions in revenue. Holds an AB from Harvard College and an MA from NYU.</div>
+          </div>
+          <div class="tm fade fade-d2">
+            <div class="tm-av av-p">OR</div>
+            <div class="tm-name">Ori Ratner</div>
+            <div class="tm-role">Chief Software Architect · Co-Founder</div>
+            <div class="tm-bio">Chief Software Architect at Rosetta Stone during the company's most transformative growth period. Designed the engineering foundations of an award-winning, globally deployed language platform. Holds a BS in Computer Science from the University of Virginia. Quantic's technical architecture reflects a decade of his engineering leadership.</div>
+          </div>
+        </div>
+      </div>
+
+      <!--── PERKS ──-->
+      <div id="p-perks" class="panel">
+        <h3 class="sec-title fade">Investor Benefits</h3>
+        <p class="fade" style="font-size:14px;color:var(--tx2);margin-bottom:22px;line-height:1.7">Beyond your equity position, investors in this offering receive concrete, documented benefits calibrated to commitment level. Higher tiers are cumulative; each includes all benefits from lower tiers. These represent direct access to Quantic's platform, programmes, and founding leadership.</p>
+        <div class="perks">
+          <div class="perk fade"><div class="perk-tier">$100+</div><div><div class="perk-name">Founding Investor Recognition</div><div class="perk-desc">Documented recognition as an early backer in Quantic's annual investor communications, plus a digital welcome package from the founding team.</div></div></div>
+          <div class="perk fade fade-d1"><div class="perk-tier">$500+</div><div><div class="perk-name">Complimentary Courseware Access</div><div class="perk-desc">Full access to selected Quantic open-enrolment modules (retail value: $200), including Business Foundations and select MBA prerequisite material. Experience the product firsthand before the next cohort opens.</div></div></div>
+          <div class="perk fade fade-d2"><div class="perk-tier">$1,000+</div><div><div class="perk-name">MBA Application Fee Waiver &amp; Priority Review</div><div class="perk-desc">The $250 application fee is waived in full. Your application receives priority review by Quantic's admissions committee, a meaningful advantage in a selective process.</div></div></div>
+          <div class="perk fade"><div class="perk-tier">$5,000+</div><div><div class="perk-name">Graduate Tuition Reduction &amp; VIP Network Access</div><div class="perk-desc">A 10% reduction on tuition for any Quantic graduate programme, plus elevated access to Quantic's senior alumni network, connecting you to professionals in leadership positions across 150 countries.</div></div></div>
+          <div class="perk fade fade-d1"><div class="perk-tier">$25,000+</div><div><div class="perk-name">Founder Circle Membership &amp; Full Scholarship</div><div class="perk-desc">Admission to quarterly private briefings with Quantic's founding team, providing direct investor-grade updates on company performance and strategy. Includes a full tuition scholarship to any one Quantic programme, valued at up to $9,600.</div></div></div>
+        </div>
+      </div>
+
+      <!--── UPDATES ──-->
+      <div id="p-updates" class="panel">
+        <h3 class="sec-title fade">Investor Updates</h3>
+        <div>
+          <div class="update fade">
+            <div class="update-date">February 2026</div>
+            <div class="update-title">Minimum Funding Threshold Surpassed</div>
+            <div class="update-body">Quantic has confirmed receipt of investments exceeding the $100,000 minimum offering threshold under Regulation CF, triggering the right to deploy funds. This milestone validates investor confidence in the offering terms and Quantic's growth trajectory. The offering remains open toward the $1.5M maximum. We thank the 312 investors who have committed capital to date.</div>
+          </div>
+          <div class="update fade fade-d1">
+            <div class="update-date">January 2026</div>
+            <div class="update-title">Fifth Accredited Programme Launched: MS in AI Engineering</div>
+            <div class="update-body">Quantic has received accreditation and commenced enrolment for the Master of Science in AI Engineering (MSAIE), the institution's fifth accredited graduate programme. The curriculum addresses the primary skills deficit in the global technology workforce: machine learning systems design, large language model architecture, and applied AI engineering. Initial cohort enrolment is ahead of projections.</div>
+          </div>
+          <div class="update fade fade-d2">
+            <div class="update-date">December 2025</div>
+            <div class="update-title">18,000th Graduate Enrolled in Alumni Network</div>
+            <div class="update-body">Quantic has formally welcomed its 18,000th graduate, a milestone that underscores the compounding value of the Quantic alumni community. Independent post-graduation surveys confirm that 95% of graduates report material career advancement within 12 months. This cohort spans senior roles at 500+ organisations across 150 countries, representing one of the most geographically and professionally diverse graduate alumni networks in private higher education.</div>
+          </div>
+          <div class="update fade">
+            <div class="update-date">October 2025</div>
+            <div class="update-title">Ranked Among Global Top Online MBA Programmes for the Third Consecutive Year</div>
+            <div class="update-body">Quantic has been independently ranked among the top online MBA programmes globally for the third consecutive year, with particular recognition for career outcome verifiability, network quality, selectivity-to-cost ratio, and learning efficiency. This sustained recognition from independent evaluators, achieved without institutional lobbying or advertising investment, reflects the underlying quality of the Quantic product.</div>
+          </div>
+        </div>
+      </div>
+
+      <!--── DOCUMENTS ──-->
+      <div id="p-documents" class="panel">
+        <h3 class="sec-title fade">Company Documents</h3>
+        <div class="docs">
+          <a class="doc fade" href="#" onclick="return false">
+            <div class="doc-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--tx2)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <span class="doc-name">SAFE Form C: Quantic Holdings, Inc. (Final Executed)</span>
+            <span class="doc-ext">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+          <a class="doc fade fade-d1" href="#" onclick="return false">
+            <div class="doc-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--tx2)"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <span class="doc-name">SEC Form C Filing: Official Offering Statement</span>
+            <span class="doc-ext">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+          <a class="doc fade fade-d2" href="#" onclick="return false">
+            <div class="doc-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--tx2)"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <span class="doc-name">DEAC Institutional Accreditation Certificate</span>
+            <span class="doc-ext">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+          <a class="doc fade" href="#" onclick="return false">
+            <div class="doc-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--tx2)"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <span class="doc-name">Audited Financial Statements: Quantic Holdings FY2024</span>
+            <span class="doc-ext">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+          <a class="doc fade fade-d1" href="#" onclick="return false">
+            <div class="doc-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--tx2)"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <span class="doc-name">Subscription Agreement: Investor Template</span>
+            <span class="doc-ext">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!--── FAQ ──-->
+      <div id="p-faq" class="panel">
+        <h3 class="sec-title fade">Due Diligence: Frequently Raised Questions</h3>
+        <div class="faq-list">
+          <div class="faq fade"><button class="faq-q" onclick="faq(this)">What security instrument will I receive? <span class="faq-chev">⌄</span></button><div class="faq-a">You will receive a SAFE (Simple Agreement for Future Equity) issued under Regulation CF. A SAFE converts to equity shares upon a qualifying future event, a priced equity round, an acquisition, or an IPO, at a post-money valuation cap of of $53.68 million. It is a widely used instrument in institutional early-stage investing, chosen here for its simplicity and investor-friendliness.</div></div>
+          <div class="faq fade fade-d1"><button class="faq-q" onclick="faq(this)">What is the minimum commitment, and is it negotiable? <span class="faq-chev">⌄</span></button><div class="faq-a">The minimum investment under this Regulation CF offering is $100. Investment amounts are fixed at whole-dollar increments above this floor. Benefit tiers activate at $100, $500, $1,000, $5,000, and $25,000. The offering structure does not permit customised terms for individual investors.</div></div>
+          <div class="faq fade fade-d2"><button class="faq-q" onclick="faq(this)">What is the realistic timeline to a liquidity event? <span class="faq-chev">⌄</span></button><div class="faq-a">SAFE instruments are illiquid by design. Liquidity events, whether through a future priced equity round, strategic acquisition, or public offering, are not predictable in timing. Investors should assume a minimum hold period of five to ten years and size their participation accordingly. This is a long-horizon instrument requiring proportionate patience.</div></div>
+          <div class="faq fade"><button class="faq-q" onclick="faq(this)">Is Quantic's accreditation recognised by the U.S. government? <span class="faq-chev">⌄</span></button><div class="faq-a">Yes. Quantic School of Business and Technology holds institutional accreditation from the Distance Education Accrediting Commission (DEAC), a federally recognised accrediting agency listed by the U.S. Department of Education. Quantic also holds operational licensure from the DC Higher Education Licensure Commission. Both credentials are independently maintained and subject to periodic review.</div></div>
+          <div class="faq fade fade-d1"><button class="faq-q" onclick="faq(this)">Who is eligible to invest under this offering? <span class="faq-chev">⌄</span></button><div class="faq-a">U.S. residents aged 18 and older are eligible to invest under Regulation CF. Annual investment limits are determined by the SEC and vary based on your reported income and net worth. Non-U.S. residents are subject to jurisdiction-specific restrictions; certain countries are excluded. Confirm your eligibility on the Republic platform prior to committing capital.</div></div>
+          <div class="faq fade fade-d2"><button class="faq-q" onclick="faq(this)">How are investor funds protected prior to closing? <span class="faq-chev">⌄</span></button><div class="faq-a">All committed funds are held in escrow by North Capital Private Securities, a regulated third-party custodian, until the offering closes or is cancelled by the issuer. Funds are released to Quantic only upon confirmation that the $100,000 minimum offering threshold has been met, which has already been achieved. Investors who commit after this milestone have full escrow protection until the April 30, 2026 closing date.</div></div>
+        </div>
+      </div>
+
+    </div>
+    <!--────────── END LEFT ──────────-->
+
+    <!--────────── SIDEBAR ──────────-->
+    <div class="sidebar">
+
+      <!-- Investor social proof -->
+      <div class="investors-strip fade">
+        <div class="avatars">
+          <div class="avatar" style="background:#1a3a28;color:var(--mint)">PM</div>
+          <div class="avatar" style="background:#1a2a3a;color:var(--blue)">SR</div>
+          <div class="avatar" style="background:#2a1a3a;color:#a78bfa">JK</div>
+          <div class="avatar" style="background:#3a2a1a;color:var(--amber)">AL</div>
+          <div class="avatar" style="background:#1a3030;color:#5eead4">MN</div>
+          <div class="avatar">+</div>
+        </div>
+        <div class="inv-label">
+          <span class="inv-count" id="invCount">,</span> verified investors committed
+        </div>
+      </div>
+
+      <!-- Main invest card -->
+      <div class="invest-card fade fade-d1" id="investCard">
+        <div class="deadline">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Offering closes <strong style="margin-left:3px">30 April 2026, 11:59 PM ET</strong>
+        </div>
+
+        <div class="raised-row">
+          <span class="raised-num" id="raisedNum">$0</span>
+          <span class="raised-of">of $1,500,000 maximum</span>
+        </div>
+        <div class="pbar-wrap">
+          <div class="pbar" id="pbar"></div>
+        </div>
+
+        <div class="smeta">
+          <div><div class="smeta-label">Investors</div><div class="smeta-val" id="smInv">,</div></div>
+          <div><div class="smeta-label">Minimum Entry</div><div class="smeta-val">$100</div></div>
+          <div><div class="smeta-label">Valuation Cap</div><div class="smeta-val">$53.68M</div></div>
+          <div><div class="smeta-label">Instrument</div><div class="smeta-val">SAFE · Reg CF</div></div>
+        </div>
+
+        <button class="invest-btn" onclick="openModal()">
+          Commit Capital
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+
+        <div class="invest-note">
+          <span class="note-check">✓</span>
+          Minimum offering threshold of $100,000 confirmed
+        </div>
+
+        <div class="reg-strip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mint);flex-shrink:0;margin-top:1px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Reg CF · OpenDeal Portal LLC, CRD #283874 · Escrow: North Capital Private Securities
+        </div>
+      </div>
+
+      <!-- Deal terms -->
+      <div class="terms-card fade fade-d2">
+        <div class="terms-head">Offering Terms</div>
+        <div class="trow"><span class="trow-k">Instrument</span><span class="trow-v">SAFE (Reg CF)</span></div>
+        <div class="trow"><span class="trow-k">Post-Money Valuation Cap</span><span class="trow-v">$53,680,000</span></div>
+        <div class="trow"><span class="trow-k">Minimum Raise</span><span class="trow-v">$100,000 ✓ Met</span></div>
+        <div class="trow"><span class="trow-k">Maximum Raise</span><span class="trow-v">$1,500,000</span></div>
+        <div class="trow"><span class="trow-k">Minimum Investment</span><span class="trow-v">$100</span></div>
+        <div class="trow"><span class="trow-k">Offering Deadline</span><span class="trow-v">April 30, 2026</span></div>
+        <div class="trow"><span class="trow-k">Regulation</span><span class="trow-v">Reg CF · Title III</span></div>
+        <a class="sec-link" href="#" onclick="return false">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View official SEC Form C filing
+        </a>
+      </div>
+    </div>
+    <!--────────── END SIDEBAR ──────────-->
+
+  </div>
+</div>
+
+<!--─── FOOTER ───-->
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="#">Help Center</a>
+      <a href="#">Education</a>
+      <a href="#">Risk Disclosure</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">FINRA BrokerCheck</a>
+      <a href="#">SEC.gov</a>
+    </div>
+    <div class="footer-legal">
+      <p>This offering is made available through OpenDeal Portal LLC (d/b/a Republic), CRD #283874, a registered funding portal under Regulation CF (17 CFR §227). Securities offered pursuant to this Regulation CF offering are speculative, illiquid, and carry a high degree of risk. Investment in early-stage private companies may result in a complete loss of invested capital. The information on this page does not constitute financial, legal, or investment advice. All prospective investors are encouraged to review the SEC Form C and all offering documents in full and to consult independent qualified advisors prior to committing capital.</p>
+      <p style="margin-top:8px">© 2026 OpenDeal Inc. d/b/a Republic. All rights reserved. FINRA member. Securities offered through registered broker-dealers.</p>
+    </div>
+  </div>
+</footer>
+
+<!--─── MOBILE STICKY BAR ───-->
+<div class="mobile-bar">
+  <div class="mobile-bar-inner">
+    <div class="mbar-info">
+      <div class="mbar-raised" id="mbarRaised">$1,170,000 committed</div>
+      <div class="mbar-sub">312 verified investors · closes 30 Apr 2026</div>
+    </div>
+    <button class="mbar-btn" onclick="openModal()">Commit Capital</button>
+  </div>
+</div>
+
+<!--─── INVEST MODAL ───-->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--mint)">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h3>Commit Capital to Quantic</h3>
+    <p class="modal-sub">Enter your investment amount below. The minimum commitment is $100. All transactions are processed securely through Republic's regulated platform.</p>
+
+    <label class="inp-label" for="amtInp">Investment Amount (USD)</label>
+    <div class="inp-wrap">
+      <span class="inp-pre">$</span>
+      <input class="inp" type="number" id="amtInp" min="100" value="100" oninput="syncPresets();updatePerk()"/>
+    </div>
+
+    <div class="perk-live perk-ok" id="perkLive">Founding Investor Recognition and Digital Welcome Package</div>
+
+    <div class="presets">
+      <button class="preset sel" onclick="setAmt(100,this)">$100</button>
+      <button class="preset" onclick="setAmt(500,this)">$500</button>
+      <button class="preset" onclick="setAmt(1000,this)">$1K</button>
+      <button class="preset" onclick="setAmt(5000,this)">$5K</button>
+    </div>
+
+    <button class="modal-go" onclick="confirmInvest()">
+      Proceed to Secure Checkout
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <p class="modal-foot">A verified Republic account is required to finalise your investment. Funds are held in escrow by North Capital Private Securities and released only upon offering close.</p>
+  </div>
+</div>
+
+<script>
+/* ─── HELPERS ─── */
+const $=id=>document.getElementById(id);
+
+/* ─── GLOBE ─── */
+const MARKERS=[
+  {lat:37.78,lng:-122.42,label:'San Francisco'},{lat:51.51,lng:-0.13,label:'London'},
+  {lat:35.68,lng:139.69,label:'Tokyo'},{lat:-33.87,lng:151.21,label:'Sydney'},
+  {lat:1.35,lng:103.82,label:'Singapore'},{lat:55.76,lng:37.62,label:'Moscow'},
+  {lat:-23.55,lng:-46.63,label:'São Paulo'},{lat:19.43,lng:-99.13,label:'Mexico City'},
+  {lat:28.61,lng:77.21,label:'Delhi'},{lat:36.19,lng:44.01,label:'Dubai'},
+  {lat:48.85,lng:2.35,label:'Paris'},{lat:40.71,lng:-74.01,label:'New York'},
+  {lat:52.52,lng:13.40,label:'Berlin'},{lat:31.23,lng:121.47,label:'Shanghai'},
+  {lat:-1.29,lng:36.82,label:'Nairobi'},{lat:55.95,lng:-3.19,label:'Edinburgh'},
+];
+const ARCS=[
+  [[37.78,-122.42],[51.51,-0.13]],[[51.51,-0.13],[35.68,139.69]],
+  [[35.68,139.69],[-33.87,151.21]],[[37.78,-122.42],[1.35,103.82]],
+  [[51.51,-0.13],[28.61,77.21]],[[37.78,-122.42],[-23.55,-46.63]],
+  [[1.35,103.82],[-33.87,151.21]],[[28.61,77.21],[36.19,44.01]],
+  [[51.51,-0.13],[36.19,44.01]],[[40.71,-74.01],[51.51,-0.13]],
+  [[48.85,2.35],[52.52,13.40]],[[31.23,121.47],[35.68,139.69]],
+  [[-1.29,36.82],[51.51,-0.13]],[[40.71,-74.01],[37.78,-122.42]],
+];
+// Fibonacci sphere dots
+const DOTS=[];const PHI=(1+Math.sqrt(5))/2;
+for(let i=0;i<1200;i++){
+  const t=(2*Math.PI*i)/PHI,p=Math.acos(1-(2*(i+.5))/1200);
+  DOTS.push([Math.cos(t)*Math.sin(p),Math.cos(p),Math.sin(t)*Math.sin(p)]);
+}
+function ll2xyz(lat,lng,r){
+  const p=((90-lat)*Math.PI)/180,t=((lng+180)*Math.PI)/180;
+  return[-(r*Math.sin(p)*Math.cos(t)),r*Math.cos(p),r*Math.sin(p)*Math.sin(t)];
+}
+function rotY(x,y,z,a){const c=Math.cos(a),s=Math.sin(a);return[x*c+z*s,y,-x*s+z*c]}
+function rotX(x,y,z,a){const c=Math.cos(a),s=Math.sin(a);return[x,y*c-z*s,y*s+z*c]}
+function proj(x,y,z,cx,cy,fov){const sc=fov/(fov+z);return[x*sc+cx,y*sc+cy]}
+const cvs=$('globeCanvas');
+let rY=.4,rX=.3,drag={on:false,sx:0,sy:0,ry:0,rx:0},T=0;
+function drawGlobe(){
+  const dpr=window.devicePixelRatio||1;
+  const wrap=cvs.parentElement;
+  const S=Math.min(wrap.clientWidth-32,300);
+  cvs.style.width=S+'px';cvs.style.height=S+'px';
+  cvs.width=S*dpr;cvs.height=S*dpr;
+  const ctx=cvs.getContext('2d');ctx.scale(dpr,dpr);
+  const W=S,H=S,cx=W/2,cy=H/2,R=Math.min(W,H)*.39,fov=600;
+  if(!drag.on)rY+=.0025;
+  T+=.015;
+  ctx.clearRect(0,0,W,H);
+  // outer glow
+  const gl=ctx.createRadialGradient(cx,cy,R*.7,cx,cy,R*1.5);
+  gl.addColorStop(0,'rgba(0,214,143,0.045)');gl.addColorStop(1,'transparent');
+  ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
+  // sphere outline
+  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);
+  ctx.strokeStyle='rgba(0,214,143,0.07)';ctx.lineWidth=1;ctx.stroke();
+  // dots
+  for(let i=0;i<DOTS.length;i++){
+    let[x,y,z]=DOTS[i];x*=R;y*=R;z*=R;
+    [x,y,z]=rotX(x,y,z,rX);[x,y,z]=rotY(x,y,z,rY);
+    if(z>0)continue;
+    const[sx,sy]=proj(x,y,z,cx,cy,fov);
+    const a=Math.max(.08,1-(z+R)/(2*R));
+    ctx.beginPath();ctx.arc(sx,sy,.9+a*.9,0,Math.PI*2);
+    ctx.fillStyle=`rgba(0,214,143,${a.toFixed(2)})`;ctx.fill();
+  }
+  // arcs + travelers
+  for(const[[la1,ln1],[la2,ln2]] of ARCS){
+    let[x1,y1,z1]=ll2xyz(la1,ln1,R);let[x2,y2,z2]=ll2xyz(la2,ln2,R);
+    [x1,y1,z1]=rotX(x1,y1,z1,rX);[x1,y1,z1]=rotY(x1,y1,z1,rY);
+    [x2,y2,z2]=rotX(x2,y2,z2,rX);[x2,y2,z2]=rotY(x2,y2,z2,rY);
+    if(z1>R*.3&&z2>R*.3)continue;
+    const[sx1,sy1]=proj(x1,y1,z1,cx,cy,fov);
+    const[sx2,sy2]=proj(x2,y2,z2,cx,cy,fov);
+    const mx=(x1+x2)/2,my=(y1+y2)/2,mz=(z1+z2)/2;
+    const ml=Math.sqrt(mx*mx+my*my+mz*mz),aH=R*1.28;
+    const[scx2,scy2]=proj((mx/ml)*aH,(my/ml)*aH,(mz/ml)*aH,cx,cy,fov);
+    ctx.beginPath();ctx.moveTo(sx1,sy1);ctx.quadraticCurveTo(scx2,scy2,sx2,sy2);
+    ctx.strokeStyle='rgba(0,214,143,0.3)';ctx.lineWidth=.9;ctx.stroke();
+    const t=(Math.sin(T*1.1+la1*.08)+1)/2;
+    const tx=(1-t)*(1-t)*sx1+2*(1-t)*t*scx2+t*t*sx2;
+    const ty=(1-t)*(1-t)*sy1+2*(1-t)*t*scy2+t*t*sy2;
+    ctx.beginPath();ctx.arc(tx,ty,2.2,0,Math.PI*2);
+    ctx.fillStyle='rgba(0,255,180,.95)';ctx.fill();
+  }
+  // markers
+  for(const m of MARKERS){
+    let[x,y,z]=ll2xyz(m.lat,m.lng,R);
+    [x,y,z]=rotX(x,y,z,rX);[x,y,z]=rotY(x,y,z,rY);
+    if(z>R*.1)continue;
+    const[sx,sy]=proj(x,y,z,cx,cy,fov);
+    const pulse=(Math.sin(T*2+m.lat)*.5+.5);
+    ctx.beginPath();ctx.arc(sx,sy,3.5+pulse*4.5,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(0,255,180,${(.18+pulse*.14).toFixed(2)})`;ctx.lineWidth=.9;ctx.stroke();
+    ctx.beginPath();ctx.arc(sx,sy,2.2,0,Math.PI*2);
+    ctx.fillStyle='rgba(0,255,180,.95)';ctx.fill();
+    if(m.label){
+      ctx.font='9.5px Inter,system-ui,sans-serif';
+      ctx.fillStyle='rgba(0,255,180,0.55)';
+      ctx.fillText(m.label,sx+7,sy+3);
+    }
+  }
+  requestAnimationFrame(drawGlobe);
+}
+requestAnimationFrame(drawGlobe);
+cvs.addEventListener('pointerdown',e=>{
+  drag={on:true,sx:e.clientX,sy:e.clientY,ry:rY,rx:rX};
+  cvs.setPointerCapture(e.pointerId);cvs.style.cursor='grabbing';
+});
+cvs.addEventListener('pointermove',e=>{
+  if(!drag.on)return;
+  rY=drag.ry+(e.clientX-drag.sx)*.005;
+  rX=Math.max(-1,Math.min(1,drag.rx+(e.clientY-drag.sy)*.005));
+});
+cvs.addEventListener('pointerup',()=>{drag.on=false;cvs.style.cursor='grab'});
+
+/* ─── TABS ─── */
+function tab(btn,name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  $('p-'+name).classList.add('on');
+  // re-trigger fade for new panel
+  $('p-'+name).querySelectorAll('.fade').forEach(el=>{
+    el.classList.remove('in');
+    setTimeout(()=>el.classList.add('in'),30);
+  });
+}
+
+/* ─── FAQ ─── */
+function faq(btn){
+  const item=btn.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq').forEach(f=>f.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+/* ─── COUNTER ANIMATION ─── */
+function countUp(el,target,prefix='',format=true){
+  const dur=1500,start=performance.now();
+  (function step(now){
+    const progress=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-progress,3);
+    const val=Math.floor(ease*target);
+    el.textContent=prefix+(format?val.toLocaleString():val);
+    if(progress<1)requestAnimationFrame(step);
+  })(start);
+}
+
+/* ─── PROGRESS + COUNTERS ON SCROLL ─── */
+let triggered=false;
+const cardObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting&&!triggered){
+    triggered=true;
+    $('pbar').style.width='78%';
+    countUp($('raisedNum'),1170000,'$');
+    countUp($('smInv'),312,'',false);
+    countUp($('invCount'),312,'',false);
+    cardObs.disconnect();
+  }
+},{threshold:.25});
+cardObs.observe($('investCard'));
+
+/* ─── FADE IN ON SCROLL ─── */
+const fadeObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');fadeObs.unobserve(e.target)}
+  });
+},{threshold:.06});
+document.querySelectorAll('.fade').forEach(el=>fadeObs.observe(el));
+
+/* ─── MODAL ─── */
+function openModal(){$('modalBg').classList.add('open');$('amtInp').focus()}
+function closeModal(){$('modalBg').classList.remove('open')}
+
+function getPerk(amt){
+  if(amt>=25000)return'Founder Circle · Quarterly briefings + full tuition scholarship ($9,600)';
+  if(amt>=5000)return'10% Graduate Tuition Reduction + VIP Alumni Network Access';
+  if(amt>=1000)return'MBA Application Fee Waived + Priority Admissions Review';
+  if(amt>=500)return'Complimentary Courseware Access, $200 retail value';
+  if(amt>=100)return'Founding Investor Recognition and Digital Welcome Package';
+  return'⚠ Minimum commitment is $100';
+}
+function updatePerk(){
+  const amt=parseInt($('amtInp').value)||0;
+  const el=$('perkLive');
+  el.textContent=getPerk(amt);
+  el.className='perk-live '+(amt>=100?'perk-ok':'perk-no');
+}
+function setAmt(val,btn){
+  $('amtInp').value=val;
+  document.querySelectorAll('.preset').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  updatePerk();
+}
+function syncPresets(){
+  const v=parseInt($('amtInp').value)||0;
+  document.querySelectorAll('.preset').forEach(b=>b.classList.remove('sel'));
+  document.querySelectorAll('.preset').forEach(b=>{
+    if(parseInt(b.textContent.replace('$','').replace('K','000'))===v)b.classList.add('sel');
+  });
+}
+function confirmInvest(){
+  const amt=parseInt($('amtInp').value)||0;
+  if(amt<100){$('amtInp').focus();return}
+  closeModal();
+  setTimeout(()=>alert(`Your commitment of $${amt.toLocaleString()} has been noted.\n\nIn the live environment, you would now be directed to Republic's secure, regulated checkout to finalise your investment in Quantic Holdings, Inc.\n\nBenefit tier confirmed: ${getPerk(amt)}\n\nThank you for your interest in Quantic.`),100);
+}
+/* ─── BUDGET CARD CHART ─── */
+const BC_DATA=[
+  {day:'Sun',value:450},{day:'Mon',value:520},{day:'Tue',value:680},
+  {day:'Wed',value:750},{day:'Thu',value:620},{day:'Fri',value:780},{day:'Sat',value:920}
+];
+const BC_W=360,BC_H=160,BC_PAD={top:40,bottom:35,left:10,right:10};
+const BC_MAX=Math.max(...BC_DATA.map(d=>d.value));
+const BC_MIN=Math.min(...BC_DATA.map(d=>d.value));
+let bcActive=3;
+
+function bcGetX(i){return BC_PAD.left+(i/(BC_DATA.length-1))*(BC_W-BC_PAD.left-BC_PAD.right)}
+function bcGetY(v){
+  const norm=(v-BC_MIN)/(BC_MAX-BC_MIN);
+  return BC_H-BC_PAD.bottom-norm*(BC_H-BC_PAD.top-BC_PAD.bottom);
+}
+function bcGenLine(){
+  const pts=BC_DATA.map((d,i)=>({x:bcGetX(i),y:bcGetY(d.value)}));
+  let p=`M ${pts[0].x} ${pts[0].y}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    const t=0.35;
+    const cp1x=p1.x+(p2.x-p0.x)*t,cp1y=p1.y+(p2.y-p0.y)*t;
+    const cp2x=p2.x-(p3.x-p1.x)*t,cp2y=p2.y-(p3.y-p1.y)*t;
+    p+=` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
+  }
+  return p;
+}
+function bcRender(){
+  const linePath=bcGenLine();
+  const last=BC_DATA.length-1;
+  const areaPath=`${linePath} L ${bcGetX(last)} ${BC_H-BC_PAD.bottom} L ${bcGetX(0)} ${BC_H-BC_PAD.bottom} Z`;
+  const lp=$('bcLinePath'),ap=$('bcAreaPath');
+  if(lp)lp.setAttribute('d',linePath);
+  if(ap)ap.setAttribute('d',areaPath);
+  bcUpdateDot(bcActive);
+}
+function bcUpdateDot(i){
+  const x=bcGetX(i),y=bcGetY(BC_DATA[i].value);
+  const outer=$('bcDotOuter'),inner=$('bcDotInner');
+  if(outer){outer.setAttribute('cx',x);outer.setAttribute('cy',y);}
+  if(inner){inner.setAttribute('cx',x);inner.setAttribute('cy',y);}
+  // tooltip
+  const tt=$('bcTooltip');
+  const chart=$('bcChart');
+  if(tt&&chart){
+    const pctX=(x/BC_W)*100;
+    const pctY=(y/BC_H)*100;
+    tt.style.left=pctX+'%';
+    tt.style.top=pctY+'%';
+    tt.innerHTML=`<div class="bc-tooltip-inner"><span>$${BC_DATA[i].value}</span></div><div class="bc-tooltip-arrow"></div>`;
+    tt.classList.add('show');
+  }
+}
+function bcHover(e,svg){
+  const rect=svg.getBoundingClientRect();
+  const x=e.clientX-rect.left;
+  const relX=(x/rect.width)*BC_W;
+  let ci=0,cd=Infinity;
+  BC_DATA.forEach((_,i)=>{const d=Math.abs(bcGetX(i)-relX);if(d<cd){cd=d;ci=i}});
+  bcActive=ci;
+  bcUpdateDot(ci);
+}
+function bcLeave(){bcActive=3;bcUpdateDot(3);}
+// init after DOM ready
+setTimeout(bcRender,100);
+</script>
+</body>
+</html>
